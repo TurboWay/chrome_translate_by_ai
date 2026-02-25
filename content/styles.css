@@ -1,0 +1,246 @@
+/* 划词翻译气泡 */
+.ctai-bubble {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 340px;
+  min-width: 200px;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  animation: ctai-bubble-in 0.2s ease-out;
+}
+
+@keyframes ctai-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ctai-bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ctai-bubble-header span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a73e8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ctai-bubble-close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: #f5f5f5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  color: #666;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ctai-bubble-close:hover {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.ctai-bubble-content {
+  color: #333;
+  word-break: break-word;
+}
+
+.ctai-bubble-loading {
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctai-bubble-loading::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: ctai-spin 0.8s linear infinite;
+}
+
+@keyframes ctai-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ctai-bubble-error {
+  color: #d93025;
+}
+
+.ctai-bubble-copy {
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #f1f3f4;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #5f6368;
+  transition: background 0.2s;
+}
+
+.ctai-bubble-copy:hover {
+  background: #e8eaed;
+  color: #333;
+}
+
+/* 整页翻译 - 双语对照 */
+.ctai-page-translation {
+  display: inline;
+}
+
+.ctai-page-translation .ctai-translation-original {
+  display: block;
+  font-size: 0.88em;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.ctai-page-translation .ctai-translation-result {
+  display: block;
+  color: #333;
+}
+
+/* 悬浮工具栏 */
+.ctai-float-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  transition: box-shadow 0.2s;
+}
+
+.ctai-float-bar:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ctai-float-bar__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ctai-float-bar__btn:hover {
+  background: #f5f5f5;
+  color: #1a73e8;
+}
+
+.ctai-float-bar__btn--translate .ctai-float-bar__icon,
+.ctai-float-bar__btn--restore .ctai-float-bar__icon {
+  font-size: 16px;
+}
+
+.ctai-float-bar__toggle {
+  width: 28px;
+  padding: 8px 6px;
+  border: none;
+  border-left: 1px solid #eee;
+  background: #fafafa;
+  color: #666;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ctai-float-bar__toggle:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.ctai-float-bar--collapsed .ctai-float-bar__label {
+  display: none;
+}
+
+.ctai-float-bar--collapsed .ctai-float-bar__btn {
+  padding: 10px 12px;
+}
+
+.ctai-float-bar--collapsed {
+  border-radius: 50%;
+}
+
+
+
+/* 整页翻译进度条 */
+.ctai-float-progress {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  z-index: 2147483645;
+  width: 200px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.ctai-float-progress--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ctai-float-progress__bar {
+  height: 6px;
+  background: #e8eaed;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.ctai-float-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1a73e8, #4285f4);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.ctai-float-progress__text {
+  font-size: 12px;
+  color: #5f6368;
+}

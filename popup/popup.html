@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome AI 翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <span class="popup-icon">🌐</span>
+      <h1 class="popup-title">AI 翻译</h1>
+    </header>
+    <section class="popup-section">
+      <button type="button" id="translatePageBtn" class="popup-btn popup-btn--primary">
+        <span class="popup-btn__icon">📄</span>
+        <span class="popup-btn__text">整页翻译</span>
+        <span class="popup-btn__hint">Alt+T</span>
+      </button>
+      <p class="popup-tip">页面右下角有悬浮按钮，可随时一键翻译</p>
+    </section>
+    <footer class="popup-footer">
+      <span class="popup-hint">划词即译 · 选中文本自动翻译</span>
+      <a href="#" id="optionsLink" class="popup-link">设置</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

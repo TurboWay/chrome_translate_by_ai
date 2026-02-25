@@ -1,0 +1,66 @@
+.options-container {
+  max-width: 400px;
+  padding: 24px;
+}
+
+.options-title {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.options-section {
+  margin-bottom: 20px;
+}
+
+.options-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.options-select,
+.options-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.options-input {
+  font-family: monospace;
+}
+
+.options-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.options-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.options-btn {
+  padding: 8px 20px;
+  font-size: 14px;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.options-btn:hover {
+  background: #1557b0;
+}
+
+.options-status {
+  font-size: 12px;
+  color: #0f9d58;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome AI 翻译 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <h1 class="options-title">Chrome AI 翻译 - 设置</h1>
+    <div class="options-section">
+      <label for="sourceLang" class="options-label">源语言</label>
+      <select id="sourceLang" class="options-select">
+        <option value="auto">自动检测</option>
+        <option value="zh-CN">中文</option>
+        <option value="en">英语</option>
+        <option value="ja">日语</option>
+        <option value="ko">韩语</option>
+        <option value="fr">法语</option>
+        <option value="de">德语</option>
+        <option value="es">西班牙语</option>
+      </select>
+    </div>
+    <div class="options-section">
+      <label for="targetLang" class="options-label">目标语言</label>
+      <select id="targetLang" class="options-select">
+        <option value="zh-CN">中文</option>
+        <option value="en">英语</option>
+        <option value="ja">日语</option>
+        <option value="ko">韩语</option>
+        <option value="fr">法语</option>
+        <option value="de">德语</option>
+        <option value="es">西班牙语</option>
+      </select>
+    </div>
+    <div class="options-section">
+      <p class="options-hint">使用 MyMemory 免费翻译，无需配置。快捷键：Alt+T 触发整页翻译</p>
+    </div>
+    <div class="options-actions">
+      <button type="button" id="saveBtn" class="options-btn">保存</button>
+      <span id="saveStatus" class="options-status"></span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
